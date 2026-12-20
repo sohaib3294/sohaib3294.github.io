@@ -101,7 +101,7 @@ footer h2{font-size:clamp(3rem,10vw,8.5rem)}
 <div><p class="mono" style="margin-bottom:.6rem">Developer / QA Engineer — Lahore, PK</p>
 <p>I build MERN web applications, then test them properly. Two jobs, one person, fewer bugs reaching your users.</p></div>
 <div class="roles mono"><b>Web Development</b><br>Manual + Automation QA<br>SQL & APIs</div>
-<a class="scroll-btn" href="#about" aria-label="Scroll down">↓</a>
+<div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="cta" href="Sohaib-bin-Naseer-CV.pdf" download>Download CV</a><a class="cta" style="background:#fff;color:var(--ink);border:1px solid var(--line)" href="https://www.linkedin.com/in/sohaib-naseer-qa/">LinkedIn</a><a class="cta" style="background:#fff;color:var(--ink);border:1px solid var(--line)" href="https://github.com/sohaib3294">GitHub</a></div>
 </div><div class="ticker mono"><div class="ticker-track">JavaScript · React · Node.js · Express · MongoDB · Manual QA · Playwright · SQL · REST APIs · Git ·&nbsp; JavaScript · React · Node.js · Express · MongoDB · Manual QA · Playwright · SQL · REST APIs · Git ·&nbsp;</div></div>
 </section>
 
@@ -114,10 +114,10 @@ footer h2{font-size:clamp(3rem,10vw,8.5rem)}
 <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Manual QA</span><span class="tag">Playwright</span><span class="tag">SQL</span><span class="tag">MongoDB</span></div></div>
 </div>
 <div class="stats">
-<div class="stat"><b data-n="24">0</b><span>GitHub repositories</span></div>
-<div class="stat"><b data-n="53">0</b><span>QA checks on Filovra</span></div>
-<div class="stat"><b data-n="22">0</b><span>Issues found & reported</span></div>
-<div class="stat"><b data-n="10">0</b><span>Featured projects</span></div>
+<div class="stat"><b data-n="24">24</b><span>GitHub repositories</span></div>
+<div class="stat"><b data-n="53">53</b><span>QA checks on Filovra</span></div>
+<div class="stat"><b data-n="22">22</b><span>Issues found & reported</span></div>
+<div class="stat"><b data-n="11">11</b><span>Featured projects</span></div>
 </div></section>
 
 <section id="work"><span class="ghost">Work</span>
@@ -127,6 +127,16 @@ footer h2{font-size:clamp(3rem,10vw,8.5rem)}
 <div class="grid" id="grid"></div>
 <p class="mono" style="color:var(--muted);margin-top:1.6rem">Click a project for details</p></section>
 
+<section id="case"><span class="eyebrow mono">QA Case Study</span>
+<h2>Filovra: 53 checks,<br><span class="fade">22 issues.</span></h2>
+<div class="about-grid"><div><p>Filovra is my final-year project — an image, PDF and AI toolkit. I tested it like an outsider: 53 checks across its tools, verifying actual output files instead of trusting success messages.</p>
+<p style="margin-top:1rem">The critical find: a PDF tool claimed AES-256 encryption while producing unencrypted files. Reported with severity, steps to reproduce, and evidence — the same format I use in every bug report.</p></div>
+<div class="stats" style="grid-template-columns:1fr 1fr;margin-top:0">
+<div class="stat" style="background:#fff"><b>53</b><span>Checks run</span></div>
+<div class="stat" style="background:#fff"><b>22</b><span>Issues reported</span></div>
+<div class="stat" style="background:#fff"><b>1</b><span>Critical bug</span></div>
+<div class="stat" style="background:#fff"><b>AES</b><span>Fake-encryption find</span></div></div></div>
+<p style="margin-top:1.6rem"><a class="cta" href="https://github.com/sohaib3294/filovra">Filovra on GitHub</a></p></section>
 <section class="dark" id="certs" style="padding-top:4rem;padding-bottom:4rem"><span class="eyebrow mono">Certifications</span>
 <h2>Certified<span class="fade">.</span></h2>
 <div class="stats" style="grid-template-columns:1fr"><div class="stat"><b style="font-size:1.8rem">NAVTTC</b><span>MERN Stack Developer — NAVTTC (National Vocational & Technical Training Commission), via TecPhantom</span></div><div class="stat"><b style="font-size:1.8rem">Certiport</b><span>IT Specialist — JavaScript (Pearson) · <a href="https://www.credly.com/badges/90c4964f-30aa-47d6-b8ea-cfd98c7d2d7b" target="_blank" rel="noopener" style="color:inherit">Verify badge</a></span></div><div class="stat"><b style="font-size:1.8rem">Qalam Training Program</b><span>SQA Trainee — 6 months, real projects and hands-on testing experience</span></div></div></section>
@@ -163,23 +173,24 @@ const P=[
 const F=[['all','All'],['web','Web / MERN'],['qa','QA / SQA'],['ai','AI']];
 filters.innerHTML=F.map(f=>`<button data-f="${f[0]}" class="${f[0]==='all'?'on':''}">${f[1]}</button>`).join('');
 function render(f){grid.innerHTML=P.map((p,i)=>({p,i})).filter(x=>f==='all'||x.p[4]===f).map(x=>
-`<article class="card" onclick="openProj(${x.i})"><img src="images/${x.p[3]}.svg" alt="${x.p[0]} cover" loading="lazy" style="width:100%;border-radius:14px;border:1px solid var(--line);margin-bottom:1rem;aspect-ratio:8/5;object-fit:cover"><span class="mono no">${String(x.i+1).padStart(2,'0')} / ${P.length}</span>
+`<article class="card" onclick="openProj(${x.i})"><img src="images/${x.p[3]}.svg" alt="${x.p[0]} cover" loading="lazy" style="width:100%;border-radius:14px;border:1px solid var(--line);margin-bottom:1rem;aspect-ratio:8/5;object-fit:cover"><span class="mono no">${String(x.i+1).padStart(2,'0')} / ${P.length}${x.i<3?' · Featured':''}</span>
 <h3>${x.p[0]}</h3><p>${x.p[1]}</p><p class="mono stack">${x.p[2]}</p></article>`).join('');}
 render('all');
 filters.onclick=e=>{if(e.target.tagName!=='BUTTON')return;
 [...filters.children].forEach(b=>b.classList.toggle('on',b===e.target));render(e.target.dataset.f);};
 const SVC=[
-['Web Development','Responsive websites and web apps with HTML, CSS, JavaScript and React — landing pages, CRUD systems, dashboards.','Deliverables: responsive UI · clean code · GitHub repo'],
+['React Frontend Development','Responsive React interfaces — components, props, state and live API data, built mobile-first.','Deliverables: responsive UI · clean components · GitHub repo'],
+['MERN Applications','Full-stack apps with MongoDB, Express, React and Node — JWT auth, protected REST APIs, CRUD dashboards.','Deliverables: working app · API docs · deployed demo'],
 ['Manual QA Testing','Test cases, exploratory testing and severity-rated bug reports for websites and Android apps.','Deliverables: test cases · bug report · retest'],
-['QA Automation','Playwright end-to-end suites for critical flows like login, search and checkout.','Deliverables: test suite · run report'],
-['Backend & APIs','Node.js and Express REST APIs with validation, plus SQL schema and query work.','Deliverables: API endpoints · documentation']];
+['Playwright Automation','End-to-end suites for critical flows like login, search and checkout. Currently in training — suites on GitHub.','Deliverables: test suite · run report'],
+['API Testing & SQL','REST endpoint testing, validation and status-code checks, plus SQL schema design and reporting queries.','Deliverables: API test report · SQL scripts']];
 svc.innerHTML=SVC.map((s,i)=>`<div class="svc-row ${i===0?'open':''}">
 <button class="svc-head" onclick="this.parentElement.classList.toggle('open')"><b>0${i+1} — ${s[0]}</b><span>＋</span></button>
 <div class="svc-body"><p>${s[1]}</p><p class="mono" style="margin-top:.8rem">${s[2]}</p></div></div>`).join('');
 function openProj(i){const p=P[i];
 sheet.innerHTML=`<button class="x" onclick="closeModal()">✕</button>
 <span class="mono" style="color:var(--muted)">Project ${String(i+1).padStart(2,'0')} / ${P.length}</span>
-<h3>${p[0]}</h3><p>${p[1]}</p><div class="hl"><span class="mono">Case study</span><p style="margin-top:.4rem"><b>Challenge:</b> ${p[6]||p[1]}</p><p style="margin-top:.4rem"><b>Approach:</b> ${p[5]}</p></div>
+<h3>${p[0]}</h3><p>${p[1]}</p><div class="hl"><span class="mono">Case study</span><p style="margin-top:.4rem"><b>What I built:</b> ${p[1]}</p><p style="margin-top:.4rem"><b>My contribution:</b> ${p[5]}</p></div>
 <span class="tag light">${p[2]}</span>
 <p style="margin-top:1.6rem;display:flex;gap:.6rem;flex-wrap:wrap"><a class="cta" href="https://github.com/sohaib3294/${p[3]}">View on GitHub</a>${p[6]?`<a class="cta" style="background:#fff;color:var(--ink);border:1px solid var(--line)" href="${p[6]}">Live demo</a>`:``}</p>`;
 modal.classList.add('open');}
