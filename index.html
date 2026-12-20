@@ -10,6 +10,12 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <style>body{background:#070b16;color:#e5e7eb;font-family:'Segoe UI',system-ui,sans-serif;scroll-behavior:smooth}
 .glass{background:rgba(17,24,39,.75);backdrop-filter:blur(12px);border:1px solid #1f2937}
 .grad{background:linear-gradient(90deg,#2dd4bf,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -44,9 +50,14 @@ function Counter({n,label}){const[v,setV]=useState(0);const ref=useRef();
 useEffect(()=>{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){let c=0;const t=setInterval(()=>{c+=Math.ceil(n/40);if(c>=n){c=n;clearInterval(t);}setV(c);},35);io.disconnect();}});io.observe(ref.current);return()=>io.disconnect();},[]);
 return(<div ref={ref} className="text-center"><b className="text-4xl text-teal-300 block">{v}+</b><span className="text-gray-400 text-sm">{label}</span></div>);}
 function App(){
-const typed=useTyped(['MERN Stack Developer','SQA Engineer','React Developer','Manual + Automation QA']);
+const typed='';useEffect(()=>{const t=new Typed('#typed-el',{strings:['MERN Stack Developer','SQA Engineer','React Developer','Manual + Automation QA'],typeSpeed:75,backSpeed:40,backDelay:1400,loop:true});return()=>t.destroy();},[]);
 const[filter,setFilter]=useState('all');const[form,setForm]=useState({s:'',m:''});
 useEffect(()=>{AOS.init({duration:750,once:true});
+particlesJS('particles',{particles:{number:{value:70},color:{value:'#2dd4bf'},links:{enable:true,color:'#2dd4bf',opacity:.25},move:{speed:1.6},size:{value:2.4},opacity:{value:.55}},interactivity:{events:{onhover:{enable:true,mode:'grab'}}}});
+VanillaTilt.init(document.querySelectorAll('.card'),{max:7,speed:450,glare:true,'max-glare':.18});
+new Swiper('.swiper',{slidesPerView:1,spaceBetween:18,pagination:{el:'.swiper-pagination',clickable:true},autoplay:{delay:3200},breakpoints:{768:{slidesPerView:2},1024:{slidesPerView:3}}});
+const ctx=document.getElementById('radar');if(ctx&&!ctx.dataset.done){ctx.dataset.done=1;
+new Chart(ctx,{type:'radar',data:{labels:['Frontend','React','Backend','QA Manual','Automation','SQL'],datasets:[{label:'Skill level',data:[90,65,60,88,45,70],backgroundColor:'rgba(45,212,191,.22)',borderColor:'#2dd4bf',pointBackgroundColor:'#2dd4bf'}]},options:{scales:{r:{min:0,max:100,ticks:{display:false},grid:{color:'#1f2937'},angleLines:{color:'#1f2937'},pointLabels:{color:'#9ca3af'}}},plugins:{legend:{labels:{color:'#e5e7eb'}}}}});}
 gsap.registerPlugin(ScrollTrigger);
 gsap.from('.hero-el',{y:45,opacity:0,duration:1,stagger:.14,ease:'power3.out'});
 document.querySelectorAll('.bar-fill').forEach(b=>{gsap.to(b,{width:b.dataset.w+'%',duration:1.4,ease:'power2.out',
@@ -55,12 +66,12 @@ return(<div>
 <nav className="glass sticky top-0 z-50 px-[5%] py-4 flex justify-between items-center">
 <div className="font-extrabold text-xl">Sohaib<span className="text-teal-300">.</span></div>
 <div className="space-x-5 text-sm"><a href="#about" className="hover:text-teal-300">About</a><a href="#skills" className="hover:text-teal-300">Skills</a><a href="#projects" className="hover:text-teal-300">Projects</a><a href="#qa" className="hover:text-teal-300">QA</a><a href="#contact" className="hover:text-teal-300">Contact</a></div></nav>
-<header className="relative text-center px-[5%] pt-24 pb-16 overflow-hidden">
+<header className="relative text-center px-[5%] pt-24 pb-16 overflow-hidden"><div id="particles" className="absolute inset-0"></div>
 <div className="blob w-96 h-96 bg-teal-500 -top-20 left-[8%]"></div>
 <div className="blob w-80 h-80 bg-sky-600 top-24 right-[6%]" style={{animationDelay:'2s'}}></div>
 <img src="https://github.com/sohaib3294.png" alt="Sohaib" className="hero-el w-32 h-32 rounded-full border-4 border-teal-300 mx-auto object-cover relative"/>
 <h1 className="hero-el text-5xl md:text-6xl font-extrabold mt-6 relative">Hi, I'm <span className="grad">Sohaib bin Naseer</span></h1>
-<div className="hero-el text-2xl text-teal-300 font-bold mt-3 h-9 relative">{typed}<span className="cursor"></span></div>
+<div className="hero-el text-2xl text-teal-300 font-bold mt-3 h-9 relative"><span id="typed-el"></span></div>
 <p className="hero-el text-gray-400 max-w-2xl mx-auto mt-4 relative">MERN stack developer and QA engineer from Lahore. I build web applications — then test them properly: test cases, bug reports, edge cases. That combination is my edge.</p>
 <div className="hero-el mt-7 relative">
 <a href="#projects" className="bg-teal-300 text-teal-950 font-extrabold px-7 py-3 rounded-xl inline-block m-1 hover:scale-105 transition">View Projects</a>
@@ -76,7 +87,7 @@ return(<div>
 <h2 className="text-4xl font-bold mb-7">My <span className="text-teal-300">Skills</span></h2>
 {SKILLS.map(s=>(<div key={s[0]} className="mb-5"><div className="flex justify-between mb-1"><span>{s[0]}</span><span className="text-teal-300">{s[1]}%</span></div>
 <div className="h-2.5 bg-gray-800 rounded-full overflow-hidden"><div className="bar-fill h-full rounded-full" data-w={s[1]} style={{width:0,background:'linear-gradient(90deg,#0d9488,#2dd4bf)'}}></div></div></div>))}
-<div className="flex flex-wrap gap-2 mt-7">{['MongoDB','Express','SQL','REST APIs','Responsive Design','Test Cases','Bug Reporting','SDLC / STLC','Playwright','Git & GitHub'].map(c=><span key={c} className="glass px-4 py-2 rounded-xl text-sm">{c}</span>)}</div></section>
+<div className="max-w-md mx-auto my-8"><canvas id="radar"></canvas></div><div className="flex flex-wrap gap-2 mt-7">{['MongoDB','Express','SQL','REST APIs','Responsive Design','Test Cases','Bug Reporting','SDLC / STLC','Playwright','Git & GitHub'].map(c=><span key={c} className="glass px-4 py-2 rounded-xl text-sm">{c}</span>)}</div></section>
 <section id="projects" className="px-[5%] py-16 max-w-6xl mx-auto">
 <h2 className="text-4xl font-bold mb-6" data-aos="fade-up">Featured <span className="text-teal-300">Projects</span></h2>
 <div className="mb-7 space-x-2">{[['all','All'],['web','Web / MERN'],['qa','QA / SQA'],['ai','AI']].map(f=>(
@@ -103,7 +114,7 @@ return(<div>
 <textarea className="glass w-full p-3.5 rounded-xl mb-3" rows="4" placeholder="Your message" required value={form.m} onChange={e=>setForm({...form,m:e.target.value})}></textarea>
 <button className="bg-teal-300 text-teal-950 font-extrabold px-7 py-3 rounded-xl hover:scale-105 transition">Send Email</button>
 <a href="https://www.fiverr.com/sohaib3294" className="border-2 border-teal-300 text-teal-300 font-bold px-7 py-3 rounded-xl inline-block ml-2">Hire me on Fiverr</a></form></section>
-<footer className="text-center py-8 text-gray-500 border-t border-gray-800">Built with React · Tailwind CSS · GSAP — Sohaib bin Naseer, Lahore</footer>
+<footer className="text-center py-8 text-gray-500 border-t border-gray-800">Built with React · Tailwind CSS · GSAP · Chart.js · Particles.js · Swiper — Sohaib bin Naseer, Lahore</footer>
 </div>);}
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
 </script></body></html>
