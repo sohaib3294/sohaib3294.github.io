@@ -218,7 +218,7 @@ gsap.utils.toArray('section,footer').forEach(sec=>{gsap.from(sec,{opacity:.35,ea
 const bar=document.createElement('div');bar.style.cssText='position:fixed;top:0;left:0;height:3px;background:#0d0d0d;z-index:99;width:0';document.body.appendChild(bar);
 gsap.to(bar,{width:'100%',ease:'none',scrollTrigger:{scrub:.3,start:0,end:'max'}});
 gsap.to('.ghost',{xPercent:-12,ease:'none',scrollTrigger:{scrub:1,start:0,end:'max'}});
-document.querySelectorAll('.stat b').forEach(b=>{
+document.querySelectorAll('.stat b[data-n]').forEach(b=>{
 ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:()=>{
 let n=+b.dataset.n,c=0;const t=setInterval(()=>{c+=Math.ceil(n/36);if(c>=n){c=n;clearInterval(t);}b.textContent=c;},32);}});});
 </script></body></html>
