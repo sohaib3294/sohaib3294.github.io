@@ -1,120 +1,110 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sohaib bin Naseer — MERN Developer & SQA Engineer</title>
-<meta name="description" content="Portfolio of Sohaib bin Naseer: MERN stack developer and QA engineer from Lahore.">
-<script src="https://cdn.tailwindcss.com"></script>
-<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<style>body{background:#070b16;color:#e5e7eb;font-family:'Segoe UI',system-ui,sans-serif;scroll-behavior:smooth}
-.glass{background:rgba(17,24,39,.75);backdrop-filter:blur(12px);border:1px solid #1f2937}
-.grad{background:linear-gradient(90deg,#2dd4bf,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card{transition:.3s}.card:hover{transform:translateY(-7px) scale(1.01);border-color:#2dd4bf;box-shadow:0 20px 40px rgba(0,0,0,.5)}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 9s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-35px)}}
-.cursor{display:inline-block;width:3px;height:1.1em;background:#2dd4bf;vertical-align:-2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}</style></head>
-<body><div id="root"></div>
-<script type="text/babel">
-const {useState,useEffect,useRef}=React;
-const PROJECTS=[
-['Student Management System','CRUD app with teacher auth, search, per-teacher data isolation.','JavaScript · localStorage','student-management-system','web'],
-['React Weather Prediction','City search, live weather, 7-day forecast. React state and effects.','React · API','react-weather-app','web'],
-['CropGuard AI','Leaf photo upload, color analysis flags disease signs.','JS · Canvas · AI','cropguard-ai','ai'],
-['SkinCare Analysis','Personalized routine from skin type, concern, sun exposure.','HTML · CSS · JS','skincare-analysis-app','web'],
-['Student API Backend','REST API: full CRUD, validation, error handling.','Node · Express','student-api-backend','web'],
-['Expense Tracker','Balance tracking with persistent storage.','JS · localStorage','expense-tracker','web'],
-['QA Test Cases','Bug reports, test-case template, QA concepts from real projects.','SQA','qa-test-cases','qa'],
-['QA Automation Tests','Playwright login and search suites.','Playwright','qa-automation-tests','qa'],
-['SQL Projects','Schema design, joins, aggregation.','SQL','sql-projects','qa'],
-['Filovra (FYP)','Image/PDF/AI toolkit — collaboration + QA, critical bug found.','MERN · QA','filovra','ai']];
-const SKILLS=[['HTML / CSS',90],['JavaScript',85],['React',65],['Node.js / Express',60],['Manual QA',88],['SQL',70]];
-function useTyped(words){const[t,setT]=useState('');useEffect(()=>{let wi=0,ci=0,del=false,timer;
-const tick=()=>{const w=words[wi];setT(w.slice(0,ci));
-if(!del&&ci<w.length){ci++;timer=setTimeout(tick,95);}
-else if(!del){del=true;timer=setTimeout(tick,1400);}
-else if(ci>0){ci--;timer=setTimeout(tick,45);}
-else{del=false;wi=(wi+1)%words.length;timer=setTimeout(tick,300);}};
-tick();return()=>clearTimeout(timer);},[]);return t;}
-function Counter({n,label}){const[v,setV]=useState(0);const ref=useRef();
-useEffect(()=>{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){let c=0;const t=setInterval(()=>{c+=Math.ceil(n/40);if(c>=n){c=n;clearInterval(t);}setV(c);},35);io.disconnect();}});io.observe(ref.current);return()=>io.disconnect();},[]);
-return(<div ref={ref} className="text-center"><b className="text-4xl text-teal-300 block">{v}+</b><span className="text-gray-400 text-sm">{label}</span></div>);}
-function App(){
-const typed='';useEffect(()=>{const t=new Typed('#typed-el',{strings:['MERN Stack Developer','SQA Engineer','React Developer','Manual + Automation QA'],typeSpeed:75,backSpeed:40,backDelay:1400,loop:true});return()=>t.destroy();},[]);
-const[filter,setFilter]=useState('all');const[form,setForm]=useState({s:'',m:''});
-useEffect(()=>{AOS.init({duration:750,once:true});
-particlesJS('particles',{particles:{number:{value:70},color:{value:'#2dd4bf'},links:{enable:true,color:'#2dd4bf',opacity:.25},move:{speed:1.6},size:{value:2.4},opacity:{value:.55}},interactivity:{events:{onhover:{enable:true,mode:'grab'}}}});
-VanillaTilt.init(document.querySelectorAll('.card'),{max:7,speed:450,glare:true,'max-glare':.18});
-new Swiper('.swiper',{slidesPerView:1,spaceBetween:18,pagination:{el:'.swiper-pagination',clickable:true},autoplay:{delay:3200},breakpoints:{768:{slidesPerView:2},1024:{slidesPerView:3}}});
-const ctx=document.getElementById('radar');if(ctx&&!ctx.dataset.done){ctx.dataset.done=1;
-new Chart(ctx,{type:'radar',data:{labels:['Frontend','React','Backend','QA Manual','Automation','SQL'],datasets:[{label:'Skill level',data:[90,65,60,88,45,70],backgroundColor:'rgba(45,212,191,.22)',borderColor:'#2dd4bf',pointBackgroundColor:'#2dd4bf'}]},options:{scales:{r:{min:0,max:100,ticks:{display:false},grid:{color:'#1f2937'},angleLines:{color:'#1f2937'},pointLabels:{color:'#9ca3af'}}},plugins:{legend:{labels:{color:'#e5e7eb'}}}}});}
-gsap.registerPlugin(ScrollTrigger);
-gsap.from('.hero-el',{y:45,opacity:0,duration:1,stagger:.14,ease:'power3.out'});
-document.querySelectorAll('.bar-fill').forEach(b=>{gsap.to(b,{width:b.dataset.w+'%',duration:1.4,ease:'power2.out',
-scrollTrigger:{trigger:b,start:'top 88%'}});});},[filter]);
-return(<div>
-<nav className="glass sticky top-0 z-50 px-[5%] py-4 flex justify-between items-center">
-<div className="font-extrabold text-xl">Sohaib<span className="text-teal-300">.</span></div>
-<div className="space-x-5 text-sm"><a href="#about" className="hover:text-teal-300">About</a><a href="#skills" className="hover:text-teal-300">Skills</a><a href="#projects" className="hover:text-teal-300">Projects</a><a href="#qa" className="hover:text-teal-300">QA</a><a href="#contact" className="hover:text-teal-300">Contact</a></div></nav>
-<header className="relative text-center px-[5%] pt-24 pb-16 overflow-hidden"><div id="particles" className="absolute inset-0"></div>
-<div className="blob w-96 h-96 bg-teal-500 -top-20 left-[8%]"></div>
-<div className="blob w-80 h-80 bg-sky-600 top-24 right-[6%]" style={{animationDelay:'2s'}}></div>
-<img src="https://github.com/sohaib3294.png" alt="Sohaib" className="hero-el w-32 h-32 rounded-full border-4 border-teal-300 mx-auto object-cover relative"/>
-<h1 className="hero-el text-5xl md:text-6xl font-extrabold mt-6 relative">Hi, I'm <span className="grad">Sohaib bin Naseer</span></h1>
-<div className="hero-el text-2xl text-teal-300 font-bold mt-3 h-9 relative"><span id="typed-el"></span></div>
-<p className="hero-el text-gray-400 max-w-2xl mx-auto mt-4 relative">MERN stack developer and QA engineer from Lahore. I build web applications — then test them properly: test cases, bug reports, edge cases. That combination is my edge.</p>
-<div className="hero-el mt-7 relative">
-<a href="#projects" className="bg-teal-300 text-teal-950 font-extrabold px-7 py-3 rounded-xl inline-block m-1 hover:scale-105 transition">View Projects</a>
-<a href="https://github.com/sohaib3294" className="border-2 border-teal-300 text-teal-300 font-bold px-7 py-3 rounded-xl inline-block m-1 hover:bg-teal-300 hover:text-teal-950 transition">GitHub</a>
-<a href="https://www.linkedin.com/in/sohaib-naseer-qa/" className="border-2 border-teal-300 text-teal-300 font-bold px-7 py-3 rounded-xl inline-block m-1 hover:bg-teal-300 hover:text-teal-950 transition">LinkedIn</a></div>
-<div className="flex justify-center gap-10 flex-wrap mt-12 relative">
-<Counter n={24} label="GitHub Repos"/><Counter n={53} label="QA Checks"/><Counter n={22} label="Issues Found"/><Counter n={12} label="LunchApp Tests"/></div>
-</header>
-<section id="about" className="px-[5%] py-16 max-w-6xl mx-auto" data-aos="fade-up">
-<h2 className="text-4xl font-bold mb-5">About <span className="text-teal-300">Me</span></h2>
-<p className="text-gray-300">Final-year student, freelance developer and manual QA tester. Main fields: <b className="text-white">MERN stack</b> and <b className="text-white">Software Quality Assurance</b> (manual + automation). I have tested production-style apps, caught a critical fake-encryption bug, and built everything from CRUD systems and REST APIs to a plant-disease detection prototype. Currently doing an automation course (Playwright) and building in public every day.</p></section>
-<section id="skills" className="px-[5%] py-16 max-w-6xl mx-auto" data-aos="fade-up">
-<h2 className="text-4xl font-bold mb-7">My <span className="text-teal-300">Skills</span></h2>
-{SKILLS.map(s=>(<div key={s[0]} className="mb-5"><div className="flex justify-between mb-1"><span>{s[0]}</span><span className="text-teal-300">{s[1]}%</span></div>
-<div className="h-2.5 bg-gray-800 rounded-full overflow-hidden"><div className="bar-fill h-full rounded-full" data-w={s[1]} style={{width:0,background:'linear-gradient(90deg,#0d9488,#2dd4bf)'}}></div></div></div>))}
-<div className="max-w-md mx-auto my-8"><canvas id="radar"></canvas></div><div className="flex flex-wrap gap-2 mt-7">{['MongoDB','Express','SQL','REST APIs','Responsive Design','Test Cases','Bug Reporting','SDLC / STLC','Playwright','Git & GitHub'].map(c=><span key={c} className="glass px-4 py-2 rounded-xl text-sm">{c}</span>)}</div></section>
-<section id="projects" className="px-[5%] py-16 max-w-6xl mx-auto">
-<h2 className="text-4xl font-bold mb-6" data-aos="fade-up">Featured <span className="text-teal-300">Projects</span></h2>
-<div className="mb-7 space-x-2">{[['all','All'],['web','Web / MERN'],['qa','QA / SQA'],['ai','AI']].map(f=>(
-<button key={f[0]} onClick={()=>setFilter(f[0])} className={"px-5 py-2 rounded-full border transition "+(filter===f[0]?'bg-teal-300 text-teal-950 font-bold border-teal-300':'glass hover:border-teal-300')}>{f[1]}</button>))}</div>
-<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-{PROJECTS.filter(p=>filter==='all'||p[4]===filter).map((p,i)=>(
-<div key={p[3]} className="card glass rounded-2xl p-6" data-aos="fade-up" data-aos-delay={i*60}>
-<h3 className="text-white font-bold text-lg">{p[0]}</h3><p className="text-gray-400 text-sm my-2">{p[1]}</p>
-<span className="bg-teal-900 text-teal-200 text-xs px-3 py-1 rounded-full">{p[2]}</span>
-<p className="mt-4"><a className="text-teal-300 font-bold" href={"https://github.com/sohaib3294/"+p[3]}>View on GitHub →</a></p></div>))}
-</div></section>
-<section id="qa" className="px-[5%] py-16 max-w-6xl mx-auto" data-aos="fade-up">
-<h2 className="text-4xl font-bold mb-7">QA <span className="text-teal-300">Highlights</span></h2>
-<div className="grid md:grid-cols-3 gap-5">
-<div className="card glass rounded-2xl p-6"><h3 className="font-bold text-white">Filovra — Final Year Project</h3><p className="text-gray-400 text-sm mt-2">53 checks, 22 issues. Critical: Protect PDF claimed AES-256, output was unencrypted. Verified by inspecting the file, not trusting the UI.</p></div>
-<div className="card glass rounded-2xl p-6"><h3 className="font-bold text-white">LunchApp</h3><p className="text-gray-400 text-sm mt-2">12 tests, 3 bugs: price 0 accepted, negative price generic error, phantom list items.</p></div>
-<div className="card glass rounded-2xl p-6"><h3 className="font-bold text-white">Automation</h3><p className="text-gray-400 text-sm mt-2">Playwright suites for login and search, growing with my automation course.</p></div>
-</div></section>
-<section id="contact" className="px-[5%] py-16 max-w-6xl mx-auto" data-aos="fade-up">
-<h2 className="text-4xl font-bold mb-4">Get In <span className="text-teal-300">Touch</span></h2>
-<p className="text-gray-400 mb-5">Open to SQA / frontend / MERN internships and junior roles — Lahore or remote.</p>
-<form onSubmit={e=>{e.preventDefault();location.href='mailto:sohaib3294@gmail.com?subject='+encodeURIComponent(form.s)+'&body='+encodeURIComponent(form.m);}}>
-<input className="glass w-full p-3.5 rounded-xl mb-3" placeholder="Subject" required value={form.s} onChange={e=>setForm({...form,s:e.target.value})}/>
-<textarea className="glass w-full p-3.5 rounded-xl mb-3" rows="4" placeholder="Your message" required value={form.m} onChange={e=>setForm({...form,m:e.target.value})}></textarea>
-<button className="bg-teal-300 text-teal-950 font-extrabold px-7 py-3 rounded-xl hover:scale-105 transition">Send Email</button>
-<a href="https://www.fiverr.com/sohaib3294" className="border-2 border-teal-300 text-teal-300 font-bold px-7 py-3 rounded-xl inline-block ml-2">Hire me on Fiverr</a></form></section>
-<footer className="text-center py-8 text-gray-500 border-t border-gray-800">Built with React · Tailwind CSS · GSAP · Chart.js · Particles.js · Swiper — Sohaib bin Naseer, Lahore</footer>
-</div>);}
-ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+<title>Sohaib bin Naseer — Developer & QA Engineer</title>
+<meta name="description" content="Sohaib bin Naseer builds MERN web applications and tests them properly. Lahore, Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf8f4;--ink:#16150f;--muted:#6b675c;--line:#ddd6c9;--accent:#0f5c4d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:auto;padding:0 6%}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:2rem 0;border-bottom:1px solid var(--line)}
+.mark{font-family:Fraunces,serif;font-size:1.35rem;font-weight:650}
+nav a{color:var(--ink);text-decoration:none;margin-left:1.6rem;font-size:.92rem}
+nav a:hover{color:var(--accent)}
+.hero{padding:6.5rem 0 5rem;display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;align-items:end}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:var(--accent);font-weight:600;margin-bottom:1.2rem}
+h1{font-family:Fraunces,serif;font-weight:650;font-size:clamp(2.9rem,7vw,5.2rem);line-height:1.04;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{color:var(--muted);font-size:1.08rem;max-width:34rem;margin-top:1.6rem}
+.hero-side{border-left:1px solid var(--line);padding-left:1.6rem;color:var(--muted);font-size:.95rem}
+.hero-side b{color:var(--ink);display:block;font-size:1.6rem;font-family:Fraunces,serif}
+.hero-side div{margin-bottom:1.3rem}
+.links{margin-top:2.2rem}.links a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);margin-right:1.8rem;padding-bottom:2px}
+section{padding:4.5rem 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2.4rem}
+h2{font-family:Fraunces,serif;font-weight:650;font-size:2.2rem}
+.sec-head span{color:var(--muted);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+.filters{margin-bottom:1rem}.filters button{background:none;border:1px solid var(--line);padding:.45rem 1rem;border-radius:99px;cursor:pointer;font:inherit;font-size:.88rem;margin-right:.4rem;color:var(--muted)}
+.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.proj{display:grid;grid-template-columns:3rem 1.4fr 2fr auto;gap:1.4rem;align-items:baseline;padding:1.5rem 0;border-top:1px solid var(--line)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj .no{color:var(--muted);font-size:.85rem}
+.proj h3{font-family:Fraunces,serif;font-size:1.45rem;font-weight:650}
+.proj p{color:var(--muted);font-size:.95rem}
+.proj .stack{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.proj a{color:var(--ink);text-decoration:none}.proj a:hover h3{color:var(--accent)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
+.cols p{color:var(--muted)}
+.skill-row{display:flex;justify-content:space-between;padding:.8rem 0;border-top:1px solid var(--line);font-size:.98rem}
+.skill-row span:last-child{color:var(--muted)}
+.qa-item{padding:1.4rem 0;border-top:1px solid var(--line)}
+.qa-item h3{font-family:Fraunces,serif;font-size:1.3rem;margin-bottom:.3rem}
+.qa-item p{color:var(--muted)}
+form{display:grid;gap:.9rem;max-width:560px}
+input,textarea{font:inherit;padding:.9rem 1rem;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+button.send{background:var(--ink);color:var(--paper);border:0;padding:.95rem 1.8rem;border-radius:6px;font:inherit;font-weight:600;cursor:pointer;justify-self:start}
+button.send:hover{background:var(--accent)}
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:4rem}.hero-side{border-left:0;padding-left:0;display:flex;gap:2rem}
+.proj{grid-template-columns:1fr;gap:.3rem}.cols{grid-template-columns:1fr}nav a{margin-left:1rem}}
+</style></head><body><div class="wrap">
+<header><div class="mark">Sohaib bin Naseer</div>
+<nav><a href="#work">Work</a><a href="#qa">QA</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<div class="hero">
+<div><p class="kicker">MERN Development · Software QA</p>
+<h1>I build web apps,<br>then I <em>break them</em><br>before users do.</h1>
+<p class="lede">Developer and QA tester in Lahore. Most people do one of those jobs. Doing both means the things I ship have already survived my own test cases.</p>
+<div class="links"><a href="#work">Selected work</a><a href="https://github.com/sohaib3294">GitHub</a><a href="https://www.linkedin.com/in/sohaib-naseer-qa/">LinkedIn</a></div></div>
+<aside class="hero-side">
+<div><b>24</b>repositories on GitHub</div>
+<div><b>53 checks</b>on Filovra, 22 issues found</div>
+<div><b>Lahore</b>open to internships, remote or on-site</div>
+</aside></div>
+<section id="work"><div class="sec-head"><h2>Selected work</h2><span>2025 — 2026</span></div>
+<div class="filters" id="filters"></div><div id="projects"></div></section>
+<section id="qa"><div class="sec-head"><h2>Testing, in practice</h2><span>QA highlights</span></div>
+<div class="qa-item reveal"><h3>Filovra — final year project</h3>
+<p>The Protect PDF tool claimed AES-256 encryption. I opened the output file and checked: it wasn't encrypted. One of 22 issues from 53 checks. Verify the output, not the success message.</p></div>
+<div class="qa-item reveal"><h3>LunchApp — menu module</h3>
+<p>12 tests, 3 bugs. Price 0 was accepted and saved as "PKR 0". A negative price produced a generic server error instead of validation. The list occasionally showed items that didn't exist.</p></div>
+<div class="qa-item reveal"><h3>Automation</h3>
+<p>Playwright suites for login and search flows, written alongside an automation course I'm taking now. Manual testing first, automation where it earns its keep.</p></div></section>
+<section id="about"><div class="sec-head"><h2>About</h2><span>Background</span></div>
+<div class="cols"><div class="reveal"><p>Final-year student in Lahore, freelancing in web development and manual QA. My main fields are the MERN stack and software quality assurance. I write test cases, report bugs with severity, and build the kind of small, complete applications listed above — CRUD systems, REST APIs, a plant-health prototype.</p>
+<p style="margin-top:1rem">Currently: an automation course, daily commits, and looking for an SQA or frontend internship where both halves of that sentence are useful.</p></div>
+<div id="skills"></div></div></section>
+<section id="contact"><div class="sec-head"><h2>Contact</h2><span>sohaib3294@gmail.com</span></div>
+<form onsubmit="event.preventDefault();location.href='mailto:sohaib3294@gmail.com?subject='+encodeURIComponent(s.value)+'&body='+encodeURIComponent(m.value)">
+<input id="s" placeholder="Subject" required><textarea id="m" rows="4" placeholder="What are you building, and where does it hurt?" required></textarea>
+<button class="send" type="submit">Send email</button></form></section>
+<footer><span>Sohaib bin Naseer — Lahore, Pakistan</span><span><a href="https://www.fiverr.com/sohaib3294" style="color:inherit">Fiverr</a> · <a href="https://github.com/sohaib3294" style="color:inherit">GitHub</a></span></footer>
+</div>
+<script>
+const P=[
+['Student Management System','Teacher accounts, student CRUD and search, with each teacher seeing only their own students.','JavaScript','student-management-system','web'],
+['React Weather Prediction','City search with current conditions and a seven-day forecast.','React · API','react-weather-app','web'],
+['CropGuard AI','Upload a leaf photo; colour analysis flags healthy, yellowing or browning signs. A prototype — ML classification is next.','JavaScript · Canvas','cropguard-ai','ai'],
+['SkinCare Analysis','A short questionnaire that turns skin type and concerns into a routine.','HTML · CSS · JS','skincare-analysis-app','web'],
+['Student API','REST backend with full CRUD, validation and proper error responses.','Node · Express','student-api-backend','web'],
+['Expense Tracker','Income and expenses with a running balance, persisted locally.','JavaScript','expense-tracker','web'],
+['QA Test Cases','Bug reports and test-case writing from real projects, not exercises.','SQA','qa-test-cases','qa'],
+['QA Automation','Playwright suites covering login and search behaviour.','Playwright','qa-automation-tests','qa'],
+['SQL Projects','Schema design, joins and aggregation over student and ecommerce data.','SQL','sql-projects','qa'],
+['Filovra','Image, PDF and AI toolkit. Final year project; my role spans development and QA.','MERN · QA','filovra','ai']];
+const F=[['all','All'],['web','Web'],['qa','QA'],['ai','AI']];
+filters.innerHTML=F.map(f=>`<button data-f="${f[0]}" class="${f[0]==='all'?'on':''}">${f[1]}</button>`).join('');
+function render(f){projects.innerHTML=P.filter(p=>f==='all'||p[4]===f).map((p,i)=>
+`<article class="proj"><span class="no">${String(i+1).padStart(2,'0')}</span>
+<a href="https://github.com/sohaib3294/${p[3]}"><h3>${p[0]}</h3></a><p>${p[1]}</p><span class="stack">${p[2]}</span></article>`).join('');}
+render('all');
+filters.onclick=e=>{if(e.target.tagName!=='BUTTON')return;
+[...filters.children].forEach(b=>b.classList.toggle('on',b===e.target));render(e.target.dataset.f);};
+const S=[['HTML / CSS','Daily use'],['JavaScript','Daily use'],['React','Basics, growing'],['Node / Express','APIs'],['Manual QA','Test cases, bug reports'],['SQL','Queries, joins'],['Playwright','Learning now']];
+skills.innerHTML=S.map(s=>`<div class="skill-row"><span>${s[0]}</span><span>${s[1]}</span></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script></body></html>
