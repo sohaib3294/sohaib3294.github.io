@@ -163,7 +163,7 @@ const P=[
 const F=[['all','All'],['web','Web / MERN'],['qa','QA / SQA'],['ai','AI']];
 filters.innerHTML=F.map(f=>`<button data-f="${f[0]}" class="${f[0]==='all'?'on':''}">${f[1]}</button>`).join('');
 function render(f){grid.innerHTML=P.map((p,i)=>({p,i})).filter(x=>f==='all'||x.p[4]===f).map(x=>
-`<article class="card" onclick="openProj(${x.i})">${x.p[6]?`<img src="https://image.thum.io/get/width/700/crop/420/${x.p[6]}" alt="${x.p[0]} screenshot" loading="lazy" style="width:100%;border-radius:14px;border:1px solid var(--line);margin-bottom:1rem;aspect-ratio:5/3;object-fit:cover;object-position:top">`:''}<span class="mono no">${String(x.i+1).padStart(2,'0')} / ${P.length}</span>
+`<article class="card" onclick="openProj(${x.i})"><img src="images/${x.p[3]}.svg" alt="${x.p[0]} cover" loading="lazy" style="width:100%;border-radius:14px;border:1px solid var(--line);margin-bottom:1rem;aspect-ratio:8/5;object-fit:cover"><span class="mono no">${String(x.i+1).padStart(2,'0')} / ${P.length}</span>
 <h3>${x.p[0]}</h3><p>${x.p[1]}</p><p class="mono stack">${x.p[2]}</p></article>`).join('');}
 render('all');
 filters.onclick=e=>{if(e.target.tagName!=='BUTTON')return;
