@@ -127,6 +127,9 @@ footer h2{font-size:clamp(3rem,10vw,8.5rem)}
 <div class="grid" id="grid"></div>
 <p class="mono" style="color:var(--muted);margin-top:1.6rem">Click a project for details</p></section>
 
+<section class="dark" id="certs" style="padding-top:4rem;padding-bottom:4rem"><span class="eyebrow mono">Certifications</span>
+<h2>Certified<span class="fade">.</span></h2>
+<div class="stats" style="grid-template-columns:1fr"><div class="stat"><b style="font-size:1.8rem">NAVTTC</b><span id="navttc-detail">National Vocational & Technical Training Commission — certificate details updating</span></div></div></section>
 <section id="services" style="padding-top:2rem">
 <span class="eyebrow mono">03 — Services</span>
 <h2>What I do</h2>
@@ -197,6 +200,11 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.utils.toArray('h2,.card,.stat,.svc-row').forEach(el=>{
 gsap.from(el,{y:34,opacity:0,duration:.85,ease:'power3.out',
 scrollTrigger:{trigger:el,start:'top 88%'}});});
+gsap.to('h1',{yPercent:-18,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+gsap.from('.about-grid',{scale:.92,opacity:.4,ease:'none',scrollTrigger:{trigger:'#about',start:'top 80%',end:'top 20%',scrub:1}});
+gsap.utils.toArray('section,footer').forEach(sec=>{gsap.from(sec,{opacity:.35,ease:'none',scrollTrigger:{trigger:sec,start:'top 95%',end:'top 55%',scrub:1}});});
+const bar=document.createElement('div');bar.style.cssText='position:fixed;top:0;left:0;height:3px;background:#0d0d0d;z-index:99;width:0';document.body.appendChild(bar);
+gsap.to(bar,{width:'100%',ease:'none',scrollTrigger:{scrub:.3,start:0,end:'max'}});
 gsap.to('.ghost',{xPercent:-12,ease:'none',scrollTrigger:{scrub:1,start:0,end:'max'}});
 document.querySelectorAll('.stat b').forEach(b=>{
 ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:()=>{
