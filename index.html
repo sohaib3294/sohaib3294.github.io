@@ -86,13 +86,26 @@ footer h2{font-size:clamp(3rem,10vw,8.5rem)}
 .x{float:right;background:none;border:1px solid var(--line);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
 .reveal{opacity:0;transform:translateY(26px)}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.dot{animation:none}}
+.socialpill{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:.45rem .7rem;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.socialpill a,.socialpill button{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer;font-weight:800}
+.socialpill a:hover,.socialpill button:hover{background:var(--ink);color:#fff}
+.socialpill svg{width:19px;height:19px;fill:currentColor}
+.menu{position:absolute;top:calc(100% + .6rem);right:4%;background:#fff;border:1px solid var(--line);border-radius:20px;padding:.6rem;min-width:210px;box-shadow:0 24px 60px rgba(0,0,0,.14);display:none}
+.menu.open{display:block}
+.menu a{display:block;padding:.75rem 1rem;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600}
+.menu a:hover{background:#f1f1ee}
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr}
-.hero-photo{opacity:.28;right:-12%}.pillnav{display:none}}
+.hero-photo{opacity:.28;right:-12%}}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}section{padding:4.5rem 5%}}
 </style></head><body>
-<header id="hdr"><div class="mark">SOHAIB.</div>
-<nav class="pillnav"><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
-<a class="cta" href="#contact">Hire me</a></header>
+<header id="hdr"><div class="mark">Sohaib Bin Naseer<span style="color:#22c55e">●</span></div>
+<div class="socialpill">
+<a href="https://github.com/sohaib3294" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.27.41.36.78 1.06.78 2.13-.01 1.07-.01 1.93-.01 2.19 0 .21.14.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+<a href="https://www.linkedin.com/in/sohaib-naseer-qa/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+<a href="https://www.fiverr.com/sohaib3294" aria-label="Fiverr" style="font-family:Archivo">fi</a>
+<a href="mailto:sohaib3294@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2.3.3L12 11l7.7-5.7H4.3zM20 7.2l-8 5.9-8-5.9V19h16V7.2z"/></svg></a>
+<button onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button></div>
+<nav class="menu" id="menu"><a href="#about">About</a><a href="#work">Projects</a><a href="#case">QA Case Study</a><a href="#certs">Certifications</a><a href="#services">Services</a><a href="#contact">Contact</a><a href="Sohaib-bin-Naseer-CV.pdf" download>Download CV</a></nav></header>
 
 <section class="hero">
 <span class="avail mono"><span class="dot"></span> Available for internships</span>
