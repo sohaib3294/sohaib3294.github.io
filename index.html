@@ -1,135 +1,203 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sohaib bin Naseer — Developer & QA Engineer</title>
-<meta name="description" content="Sohaib bin Naseer builds MERN web applications and tests them properly. Lahore, Pakistan.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,550&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>SOHAIB BIN NASEER — Developer & QA Engineer</title>
+<meta name="description" content="Sohaib bin Naseer — MERN developer and QA engineer, Lahore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <style>
-:root{--paper:#f6f2ea;--ink:#171512;--muted:#6f6a5e;--line:#d8d0bf;--accent:#0e5a49;--dark:#14120e;--cream:#f6f2ea}
+:root{--bg:#f7f7f5;--ink:#0d0d0d;--muted:#6e6e6e;--line:rgba(13,13,13,.14);--dark:#0b0b0b}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1180px;margin:auto;padding:0 5%}
-header{display:flex;justify-content:space-between;align-items:center;padding:1.6rem 0}
-.mark{font-family:Fraunces,serif;font-weight:650;font-size:1.3rem}
-.mark i{color:var(--accent);font-style:normal}
-nav a{color:var(--ink);text-decoration:none;margin-left:1.7rem;font-size:.92rem;font-weight:500}
-nav a:hover{color:var(--accent)}
-.hero{padding:4.5rem 0 0}
-.kicker{display:flex;align-items:center;gap:.8rem;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--accent)}
-.kicker:before{content:'';width:2.4rem;height:2px;background:var(--accent)}
-h1{font-family:Fraunces,serif;font-weight:650;font-size:clamp(3.2rem,8.5vw,6.6rem);line-height:.98;letter-spacing:-.015em;margin:1.4rem 0}
-h1 em{font-style:italic;font-weight:550;color:var(--accent)}
-.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:4rem;align-items:start;padding-bottom:4rem}
-.lede{font-size:1.15rem;color:#3d3a33;max-width:36rem}
-.links{margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap}
-.btn{background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;padding:.85rem 1.6rem;border-radius:99px;font-size:.95rem}
-.btn:hover{background:var(--accent)}
-.btn.line{background:none;color:var(--ink);border:1.5px solid var(--ink)}
-.btn.line:hover{border-color:var(--accent);color:var(--accent)}
-.portrait{position:relative}
-.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;display:block;filter:grayscale(15%)}
-.portrait figcaption{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem;margin-top:.7rem}
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.1rem 0;overflow:hidden;white-space:nowrap}
-.strip div{display:inline-block;animation:scroll 26s linear infinite;font-family:Fraunces,serif;font-size:1.15rem}
-.strip span{margin:0 1.4rem}.strip b{color:var(--accent);font-weight:500}
-@keyframes scroll{to{transform:translateX(-50%)}}
-section{padding:5rem 0}
-.sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;margin-bottom:2.6rem;gap:1rem}
-h2{font-family:Fraunces,serif;font-weight:650;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05}
-.sec-head p{color:var(--muted);max-width:22rem;font-size:.95rem}
-.filters{margin-bottom:1.6rem;display:flex;gap:.5rem;flex-wrap:wrap}
-.filters button{background:none;border:1px solid var(--line);padding:.5rem 1.15rem;border-radius:99px;cursor:pointer;font:inherit;font-size:.88rem;color:var(--muted)}
-.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.proj{display:grid;grid-template-columns:4rem 1.3fr 1.7fr auto;gap:1.6rem;align-items:baseline;padding:1.9rem .8rem;border-top:1px solid var(--line);text-decoration:none;color:inherit;transition:background .25s,padding-left .25s}
-.proj:last-child{border-bottom:1px solid var(--line)}
-.proj:hover{background:#efe9db;padding-left:1.4rem}
-.proj .no{font-family:Fraunces,serif;color:var(--muted)}
-.proj h3{font-family:Fraunces,serif;font-size:1.7rem;font-weight:650;line-height:1.15}
-.proj:hover h3{color:var(--accent)}
-.proj p{color:var(--muted);font-size:.96rem}
-.proj .meta{text-align:right;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600;white-space:nowrap}
-.dark{background:var(--dark);color:var(--cream);border-radius:6px;padding:4.5rem 5%;margin:0 -2%}
-.dark h2 em{color:#7fd1bd;font-style:italic}
-.qa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:2.5rem}
-.qa{padding:1.8rem;border-left:1px solid #33302a}
-.qa:first-child{border-left:0;padding-left:0}
-.qa .big{font-family:Fraunces,serif;font-size:3rem;color:#7fd1bd;line-height:1}
-.qa h3{font-family:Fraunces,serif;font-size:1.3rem;margin:.9rem 0 .4rem}
-.qa p{color:#b8b2a4;font-size:.94rem}
-.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem}
-.cols p{color:#3d3a33;font-size:1.05rem}
-.skill-row{display:flex;justify-content:space-between;align-items:baseline;padding:.95rem 0;border-top:1px solid var(--line)}
-.skill-row b{font-family:Fraunces,serif;font-size:1.15rem;font-weight:650}
-.skill-row span{color:var(--muted);font-size:.88rem}
-form{display:grid;gap:.9rem;max-width:600px}
-input,textarea{font:inherit;padding:1rem;border:1px solid var(--line);border-radius:6px;background:#fffdf8;color:var(--ink)}
-button.send{background:var(--ink);color:var(--paper);border:0;padding:1rem 2rem;border-radius:99px;font:inherit;font-weight:600;cursor:pointer;justify-self:start}
-button.send:hover{background:var(--accent)}
-footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-footer a{color:inherit}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.reveal.show{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.strip div{animation:none}}
-@media(max-width:820px){.hero-grid,.cols{grid-template-columns:1fr}.qa-grid{grid-template-columns:1fr}.qa{border-left:0;padding-left:0}
-.proj{grid-template-columns:1fr;gap:.35rem}.proj .meta{text-align:left}nav a{margin-left:1rem}.dark{margin:0}}
-</style></head><body><div class="wrap">
-<header><div class="mark">Sohaib bin Naseer<i>.</i></div>
-<nav><a href="#work">Work</a><a href="#qa">QA</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
-<div class="hero"><p class="kicker">MERN Development — Software QA — Lahore</p>
-<h1>I build web apps,<br>then I <em>break them</em><br>before users do.</h1>
-<div class="hero-grid"><div>
-<p class="lede">Most developers hand their work to someone else to test. I do both jobs — so what I ship has already survived my own test cases, edge cases and bug reports.</p>
-<div class="links"><a class="btn" href="#work">Selected work</a><a class="btn line" href="https://github.com/sohaib3294">GitHub</a><a class="btn line" href="https://www.linkedin.com/in/sohaib-naseer-qa/">LinkedIn</a></div></div>
-<figure class="portrait"><img src="https://github.com/sohaib3294.png" alt="Portrait of Sohaib bin Naseer">
-<figcaption><span>Sohaib bin Naseer</span><span>Developer / QA Tester</span></figcaption></figure>
-</div></div>
-<div class="strip" aria-hidden="true"><div id="strip"></div></div>
-<section id="work"><div class="sec-head"><h2>Selected work</h2><p>Complete, working applications — each one live or runnable from its repository.</p></div>
-<div class="filters" id="filters"></div><div id="projects"></div></section>
-<section id="qa"><div class="dark">
-<p class="kicker" style="color:#7fd1bd">Testing, in practice</p>
-<h2 style="margin-top:1rem">Verify the output,<br><em>not the success message.</em></h2>
-<div class="qa-grid">
-<div class="qa"><div class="big">53</div><h3>Filovra checks</h3><p>22 issues found on my final-year project. The critical one: Protect PDF claimed AES-256 encryption — I opened the output file and it wasn't encrypted at all.</p></div>
-<div class="qa"><div class="big">12</div><h3>LunchApp tests</h3><p>3 bugs in the menu module: price 0 saved as "PKR 0", negative prices hitting a generic server error, phantom items appearing in the list.</p></div>
-<div class="qa"><div class="big">2</div><h3>Automation suites</h3><p>Playwright tests for login and search flows, growing alongside the automation course I'm taking now.</p></div>
-</div></div></section>
-<section id="about"><div class="sec-head"><h2>About</h2><p>Final-year student, freelancing in development and QA.</p></div>
-<div class="cols"><div class="reveal">
-<p>My main fields are the MERN stack and software quality assurance — manual testing today, automation in progress. I write test cases, report bugs with severity, and build small complete applications: CRUD systems, REST APIs, a plant-health prototype.</p>
-<p style="margin-top:1.1rem">Right now: daily commits, an automation course, and looking for an SQA or frontend internship where both halves of that sentence are useful.</p></div>
-<div id="skills"></div></div></section>
-<section id="contact"><div class="sec-head"><h2>Contact</h2><p>sohaib3294@gmail.com</p></div>
-<form onsubmit="event.preventDefault();location.href='mailto:sohaib3294@gmail.com?subject='+encodeURIComponent(s.value)+'&body='+encodeURIComponent(m.value)">
-<input id="s" placeholder="Subject" required><textarea id="m" rows="4" placeholder="What are you building, and where does it hurt?" required></textarea>
-<button class="send" type="submit">Send email</button></form></section>
-<footer><span>Sohaib bin Naseer — Lahore, Pakistan</span>
-<span><a href="https://www.fiverr.com/sohaib3294">Fiverr</a> · <a href="https://github.com/sohaib3294">GitHub</a> · <a href="https://www.linkedin.com/in/sohaib-naseer-qa/">LinkedIn</a></span></footer>
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+header{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 4%;transition:transform .4s}
+header.hide{transform:translateY(-110%)}
+.mark{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.02em}
+.pillnav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:.2rem;background:rgba(255,255,255,.65);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:.35rem}
+.pillnav a{color:var(--ink);text-decoration:none;font-size:.85rem;font-weight:500;padding:.45rem 1rem;border-radius:99px}
+.pillnav a:hover{background:var(--ink);color:#fff}
+.cta{background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:.85rem;padding:.65rem 1.3rem;border-radius:99px}
+section{position:relative;padding:7rem 4%}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:8rem;overflow:hidden}
+.avail{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:99px;padding:.45rem 1rem;background:rgba(255,255,255,.6);align-self:flex-start}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.025em;font-size:clamp(3.4rem,13.5vw,12.5rem);margin-top:1.2rem;position:relative;z-index:1}
+h1 .fade{background:linear-gradient(180deg,#0d0d0d 20%,#b9b9b4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-photo{position:absolute;right:6%;bottom:0;height:min(72svh,640px);z-index:2;pointer-events:none;
+-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+.hero-photo img{height:100%;display:block}
+.hero-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-top:3rem;position:relative;z-index:3;flex-wrap:wrap}
+.hero-meta p{color:var(--muted);max-width:26rem}
+.hero-meta .roles{text-align:right;color:var(--muted);line-height:2}
+.hero-meta .roles b{color:var(--ink)}
+.scroll-btn{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;text-decoration:none;color:var(--ink);font-size:1.2rem;background:rgba(255,255,255,.6)}
+.ghost{position:absolute;font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;font-size:22vw;line-height:1;color:rgba(13,13,13,.045);white-space:nowrap;pointer-events:none;top:2rem;left:0}
+.dark{background:var(--dark);color:#f5f5f2}
+.dark .ghost{color:rgba(255,255,255,.05)}
+h2{font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.02em;font-size:clamp(2.6rem,7vw,5.6rem);position:relative}
+h2 .fade{background:linear-gradient(180deg,#fff 25%,#6f6f6f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{color:var(--muted);margin-bottom:1.4rem;display:block}
+.dark .eyebrow{color:#8a8a8a}
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:center;margin-top:3rem;position:relative}
+.about-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;filter:grayscale(100%)}
+.about-grid p{color:#bdbdbd;font-size:1.08rem;max-width:34rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.tag{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:.45rem 1rem;font-size:.82rem}
+.tag.light{border-color:var(--line);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3.5rem}
+.stat{border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:1.8rem;background:rgba(255,255,255,.04)}
+.stat b{font-family:Archivo,sans-serif;font-size:3.2rem;font-weight:900;display:block;line-height:1}
+.stat span{color:#8a8a8a;font-size:.85rem}
+.filters{display:flex;gap:.5rem;margin:2.6rem 0 1.8rem;flex-wrap:wrap}
+.filters button{background:none;border:1px solid var(--line);border-radius:99px;padding:.55rem 1.2rem;font:inherit;font-size:.88rem;cursor:pointer;color:var(--muted)}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:1.7rem;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 45px rgba(0,0,0,.1)}
+.card .no{color:var(--muted)}
+.card h3{font-family:Archivo,sans-serif;font-size:1.45rem;font-weight:800;letter-spacing:-.01em;margin:.7rem 0 .4rem}
+.card p{color:var(--muted);font-size:.93rem}
+.card .stack{margin-top:1.1rem;color:var(--ink)}
+.svc{max-width:900px;margin:3rem auto 0}
+.svc-row{border:1px solid var(--line);border-radius:20px;margin-bottom:.8rem;background:#fff;overflow:hidden}
+.svc-head{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 1.7rem;background:none;border:0;font:inherit;cursor:pointer;text-align:left}
+.svc-head b{font-family:Archivo,sans-serif;font-size:1.25rem}
+.svc-body{display:none;padding:0 1.7rem 1.6rem;color:var(--muted)}
+.svc-row.open{background:var(--ink);color:#fff}
+.svc-row.open .svc-body{display:block;color:#bdbdbd}
+.svc-row.open .svc-head{color:#fff}
+footer{background:var(--dark);color:#f5f5f2;padding:6rem 4% 3rem;position:relative;overflow:hidden}
+footer h2{font-size:clamp(3rem,10vw,8.5rem)}
+.foot-links{display:flex;gap:.7rem;flex-wrap:wrap;margin:2.6rem 0}
+.foot-links a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:.7rem 1.4rem;font-size:.9rem}
+.foot-links a.solid{background:#fff;color:var(--ink);font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(10,10,10,.55);backdrop-filter:blur(8px);z-index:90;display:none;place-items:center;padding:1.2rem}
+.modal.open{display:grid}
+.sheet{background:#fff;border-radius:26px;max-width:640px;width:100%;padding:2.2rem;max-height:88svh;overflow:auto}
+.sheet h3{font-family:Archivo,sans-serif;font-size:2rem;font-weight:900;letter-spacing:-.02em;margin:.5rem 0}
+.sheet p{color:var(--muted)}
+.hl{background:#f1f1ee;border-radius:16px;padding:1.1rem 1.3rem;margin:1.2rem 0;color:#333}
+.sheet input,.sheet textarea,.sheet select{width:100%;font:inherit;padding:.9rem 1rem;border:1px solid var(--line);border-radius:12px;margin:.4rem 0}
+.x{float:right;background:none;border:1px solid var(--line);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+.reveal{opacity:0;transform:translateY(26px)}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.dot{animation:none}}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr}
+.hero-photo{opacity:.28;right:-12%}.pillnav{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}section{padding:4.5rem 5%}}
+</style></head><body>
+<header id="hdr"><div class="mark">SOHAIB.</div>
+<nav class="pillnav"><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+<a class="cta" href="#contact">Hire me</a></header>
+
+<section class="hero">
+<span class="avail mono"><span class="dot"></span> Available for internships</span>
+<h1>Sohaib<br><span class="fade">Bin Naseer</span></h1>
+<div class="hero-photo"><img src="https://github.com/sohaib3294.png" alt="Sohaib bin Naseer"></div>
+<div class="hero-meta">
+<div><p class="mono" style="margin-bottom:.6rem">Developer / QA Engineer — Lahore, PK</p>
+<p>I build MERN web applications, then test them properly. Two jobs, one person, fewer bugs reaching your users.</p></div>
+<div class="roles mono"><b>Web Development</b><br>Manual + Automation QA<br>SQL & APIs</div>
+<a class="scroll-btn" href="#about" aria-label="Scroll down">↓</a>
+</div></section>
+
+<section class="dark" id="about"><span class="ghost">About</span>
+<span class="eyebrow mono">01 — About</span>
+<h2>Build it.<br><span class="fade">Then break it.</span></h2>
+<div class="about-grid">
+<img src="https://github.com/sohaib3294.png" alt="Sohaib bin Naseer portrait">
+<div><p>Final-year student and freelancer working across the MERN stack and software quality assurance. On Filovra, my final-year project, I ran 53 checks and found 22 issues — including a PDF tool that claimed AES-256 encryption while producing unencrypted files. I verify outputs, not success messages.</p>
+<p style="margin-top:1rem">Currently taking an automation course (Playwright), committing daily, and looking for an SQA or frontend internship.</p>
+<div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Manual QA</span><span class="tag">Playwright</span><span class="tag">SQL</span><span class="tag">MongoDB</span></div></div>
 </div>
+<div class="stats">
+<div class="stat"><b data-n="24">0</b><span>GitHub repositories</span></div>
+<div class="stat"><b data-n="53">0</b><span>QA checks on Filovra</span></div>
+<div class="stat"><b data-n="22">0</b><span>Issues found & reported</span></div>
+<div class="stat"><b data-n="10">0</b><span>Featured projects</span></div>
+</div></section>
+
+<section id="work"><span class="ghost">Work</span>
+<span class="eyebrow mono">02 — Selected Work</span>
+<h2>Projects</h2>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+<p class="mono" style="color:var(--muted);margin-top:1.6rem">Click a project for details</p></section>
+
+<section id="services" style="padding-top:2rem">
+<span class="eyebrow mono">03 — Services</span>
+<h2>What I do</h2>
+<div class="svc" id="svc"></div></section>
+
+<footer id="contact"><span class="eyebrow mono">04 — Contact</span>
+<h2>Let's build<br><span class="fade">something solid.</span></h2>
+<div class="foot-links">
+<a class="solid" href="#" onclick="openContact(event)">Start a conversation</a>
+<a href="https://github.com/sohaib3294">GitHub</a>
+<a href="https://www.linkedin.com/in/sohaib-naseer-qa/">LinkedIn</a>
+<a href="https://www.fiverr.com/sohaib3294">Fiverr</a>
+<a href="mailto:sohaib3294@gmail.com">sohaib3294@gmail.com</a></div>
+<p class="mono" style="color:#8a8a8a">Sohaib bin Naseer — Lahore, Pakistan</p></footer>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
 <script>
-const words=['React','Node.js','Manual Testing','Playwright','SQL','Bug Reporting','Express','Test Cases','MongoDB','JavaScript'];
-strip.innerHTML=(words.concat(words)).map(w=>`<span>${w} <b>✳</b></span>`).join('');
 const P=[
-['Student Management System','Teacher accounts, student CRUD and search — each teacher sees only their own students.','JavaScript','student-management-system','web'],
-['React Weather Prediction','City search with current conditions and a seven-day forecast.','React · API','react-weather-app','web'],
-['CropGuard AI','Upload a leaf photo; colour analysis flags healthy, yellowing or browning signs. Prototype — ML classification next.','JavaScript · Canvas','cropguard-ai','ai'],
-['SkinCare Analysis','A short questionnaire that turns skin type and concerns into a routine.','HTML · CSS · JS','skincare-analysis-app','web'],
-['Student API','REST backend with full CRUD, validation and proper error responses.','Node · Express','student-api-backend','web'],
-['Expense Tracker','Income and expenses with a running balance, persisted locally.','JavaScript','expense-tracker','web'],
-['QA Test Cases','Bug reports and test-case writing from real projects, not exercises.','SQA','qa-test-cases','qa'],
-['QA Automation','Playwright suites covering login and search behaviour.','Playwright','qa-automation-tests','qa'],
-['SQL Projects','Schema design, joins and aggregation over student and ecommerce data.','SQL','sql-projects','qa'],
-['Filovra','Image, PDF and AI toolkit. Final year project; my role spans development and QA.','MERN · QA','filovra','ai']];
-const F=[['all','All work'],['web','Web'],['qa','QA'],['ai','AI']];
+['Student Management System','Teacher accounts, student CRUD and search — each teacher sees only their own students.','JavaScript · localStorage','student-management-system','web','Auth flows, per-teacher data isolation, search'],
+['React Weather Prediction','City search with current conditions and a seven-day forecast.','React · Open-Meteo API','react-weather-app','web','Components, state, effects, live API data'],
+['CropGuard AI','Upload a leaf photo; colour analysis flags healthy, yellowing or browning signs.','JavaScript · Canvas','cropguard-ai','ai','Image processing in-browser, ML roadmap'],
+['SkinCare Analysis','A short questionnaire that turns skin type and concerns into a routine.','HTML · CSS · JS','skincare-analysis-app','web','Rule-based recommendation logic'],
+['Student API','REST backend with full CRUD, validation and proper error responses.','Node · Express','student-api-backend','web','REST design, validation, status codes'],
+['Expense Tracker','Income and expenses with a running balance, persisted locally.','JavaScript','expense-tracker','web','Array methods, localStorage persistence'],
+['QA Test Cases','Bug reports and test-case writing from real projects, not exercises.','SQA · Manual','qa-test-cases','qa','Filovra + LunchApp reports, templates'],
+['QA Automation','Playwright suites covering login and search behaviour.','Playwright','qa-automation-tests','qa','E2E tests, assertions, selectors'],
+['SQL Projects','Schema design, joins and aggregation over student and ecommerce data.','SQL','sql-projects','qa','Joins, GROUP BY, reporting queries'],
+['Filovra','Image, PDF and AI toolkit. Final year project; my role spans development and QA.','MERN · QA','filovra','ai','53 checks, 22 issues, critical bug']];
+const F=[['all','All'],['web','Web / MERN'],['qa','QA / SQA'],['ai','AI']];
 filters.innerHTML=F.map(f=>`<button data-f="${f[0]}" class="${f[0]==='all'?'on':''}">${f[1]}</button>`).join('');
-function render(f){projects.innerHTML=P.filter(p=>f==='all'||p[4]===f).map((p,i)=>
-`<a class="proj" href="https://github.com/sohaib3294/${p[3]}"><span class="no">(${String(i+1).padStart(2,'0')})</span>
-<h3>${p[0]}</h3><p>${p[1]}</p><span class="meta">${p[2]} ↗</span></a>`).join('');}
+function render(f){grid.innerHTML=P.map((p,i)=>({p,i})).filter(x=>f==='all'||x.p[4]===f).map(x=>
+`<article class="card" onclick="openProj(${x.i})"><span class="mono no">${String(x.i+1).padStart(2,'0')} / ${P.length}</span>
+<h3>${x.p[0]}</h3><p>${x.p[1]}</p><p class="mono stack">${x.p[2]}</p></article>`).join('');}
 render('all');
 filters.onclick=e=>{if(e.target.tagName!=='BUTTON')return;
 [...filters.children].forEach(b=>b.classList.toggle('on',b===e.target));render(e.target.dataset.f);};
-const S=[['HTML / CSS','Daily use'],['JavaScript','Daily use'],['React','Basics, growing'],['Node / Express','REST APIs'],['Manual QA','Cases & bug reports'],['SQL','Queries & joins'],['Playwright','Learning now']];
-skills.innerHTML=S.map(s=>`<div class="skill-row"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const SVC=[
+['Web Development','Responsive websites and web apps with HTML, CSS, JavaScript and React — landing pages, CRUD systems, dashboards.','Deliverables: responsive UI · clean code · GitHub repo'],
+['Manual QA Testing','Test cases, exploratory testing and severity-rated bug reports for websites and Android apps.','Deliverables: test cases · bug report · retest'],
+['QA Automation','Playwright end-to-end suites for critical flows like login, search and checkout.','Deliverables: test suite · run report'],
+['Backend & APIs','Node.js and Express REST APIs with validation, plus SQL schema and query work.','Deliverables: API endpoints · documentation']];
+svc.innerHTML=SVC.map((s,i)=>`<div class="svc-row ${i===0?'open':''}">
+<button class="svc-head" onclick="this.parentElement.classList.toggle('open')"><b>0${i+1} — ${s[0]}</b><span>＋</span></button>
+<div class="svc-body"><p>${s[1]}</p><p class="mono" style="margin-top:.8rem">${s[2]}</p></div></div>`).join('');
+function openProj(i){const p=P[i];
+sheet.innerHTML=`<button class="x" onclick="closeModal()">✕</button>
+<span class="mono" style="color:var(--muted)">Project ${String(i+1).padStart(2,'0')} / ${P.length}</span>
+<h3>${p[0]}</h3><p>${p[1]}</p><div class="hl"><span class="mono">Highlights</span><p style="margin-top:.4rem">${p[5]}</p></div>
+<span class="tag light">${p[2]}</span>
+<p style="margin-top:1.6rem"><a class="cta" href="https://github.com/sohaib3294/${p[3]}">View on GitHub</a></p>`;
+modal.classList.add('open');}
+function openContact(e){e.preventDefault();
+sheet.innerHTML=`<button class="x" onclick="closeModal()">✕</button>
+<span class="mono" style="color:var(--muted)">Contact</span><h3>Start a conversation</h3>
+<form onsubmit="event.preventDefault();location.href='mailto:sohaib3294@gmail.com?subject='+encodeURIComponent(cs.value)+'&body='+encodeURIComponent(cm.value)">
+<input id="cs" placeholder="Subject" required>
+<select id="ct"><option>Internship / Job</option><option>Web Development</option><option>QA Testing</option><option>Other</option></select>
+<textarea id="cm" rows="4" placeholder="What are you building, and where does it hurt?" required></textarea>
+<button class="cta" style="border:0;cursor:pointer;width:100%;padding:1rem">Send via email app</button></form>`;
+modal.classList.add('open');}
+function closeModal(){modal.classList.remove('open');}
+modal.onclick=e=>{if(e.target===modal)closeModal();};
+addEventListener('keydown',e=>e.key==='Escape'&&closeModal());
+let lastY=0;addEventListener('scroll',()=>{const y=scrollY;
+hdr.classList.toggle('hide',y>140&&y>lastY);lastY=y;},{passive:true});
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('h2,.card,.stat,.svc-row').forEach(el=>{
+gsap.from(el,{y:34,opacity:0,duration:.85,ease:'power3.out',
+scrollTrigger:{trigger:el,start:'top 88%'}});});
+gsap.to('.ghost',{xPercent:-12,ease:'none',scrollTrigger:{scrub:1,start:0,end:'max'}});
+document.querySelectorAll('.stat b').forEach(b=>{
+ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:()=>{
+let n=+b.dataset.n,c=0;const t=setInterval(()=>{c+=Math.ceil(n/36);if(c>=n){c=n;clearInterval(t);}b.textContent=c;},32);}});});
 </script></body></html>
