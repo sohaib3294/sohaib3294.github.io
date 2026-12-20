@@ -34,9 +34,11 @@ h1 .fade{background:linear-gradient(180deg,#0d0d0d 20%,#b9b9b4);-webkit-backgrou
 .hero-meta .roles{text-align:right;color:var(--muted);line-height:2}
 .hero-meta .roles b{color:var(--ink)}
 .scroll-btn{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;text-decoration:none;color:var(--ink);font-size:1.2rem;background:rgba(255,255,255,.6)}
+.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.9rem 0;margin-top:3rem;color:var(--muted);white-space:nowrap}.ticker-track{display:inline-block;animation:tick 26s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 .ghost{position:absolute;font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;font-size:22vw;line-height:1;color:rgba(13,13,13,.045);white-space:nowrap;pointer-events:none;top:2rem;left:0}
 .dark{background:var(--dark);color:#f5f5f2}
-.dark .ghost{color:rgba(255,255,255,.05)}
+.dark .ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.9rem 0;margin-top:3rem;color:var(--muted);white-space:nowrap}.ticker-track{display:inline-block;animation:tick 26s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+.ghost{color:rgba(255,255,255,.05)}
 h2{font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.02em;font-size:clamp(2.6rem,7vw,5.6rem);position:relative}
 h2 .fade{background:linear-gradient(180deg,#fff 25%,#6f6f6f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .eyebrow{color:var(--muted);margin-bottom:1.4rem;display:block}
@@ -100,7 +102,8 @@ footer h2{font-size:clamp(3rem,10vw,8.5rem)}
 <p>I build MERN web applications, then test them properly. Two jobs, one person, fewer bugs reaching your users.</p></div>
 <div class="roles mono"><b>Web Development</b><br>Manual + Automation QA<br>SQL & APIs</div>
 <a class="scroll-btn" href="#about" aria-label="Scroll down">↓</a>
-</div></section>
+</div><div class="ticker mono"><div class="ticker-track">JavaScript · React · Node.js · Express · MongoDB · Manual QA · Playwright · SQL · REST APIs · Git ·&nbsp; JavaScript · React · Node.js · Express · MongoDB · Manual QA · Playwright · SQL · REST APIs · Git ·&nbsp;</div></div>
+</section>
 
 <section class="dark" id="about"><span class="ghost">About</span>
 <span class="eyebrow mono">01 — About</span>
@@ -136,7 +139,7 @@ footer h2{font-size:clamp(3rem,10vw,8.5rem)}
 <a href="https://github.com/sohaib3294">GitHub</a>
 <a href="https://www.linkedin.com/in/sohaib-naseer-qa/">LinkedIn</a>
 <a href="https://www.fiverr.com/sohaib3294">Fiverr</a>
-<a href="mailto:sohaib3294@gmail.com">sohaib3294@gmail.com</a></div>
+<a href="mailto:sohaib3294@gmail.com">sohaib3294@gmail.com</a><a href="Sohaib-bin-Naseer-CV.pdf" download>Download CV</a></div>
 <p class="mono" style="color:#8a8a8a">Sohaib bin Naseer — Lahore, Pakistan</p></footer>
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
@@ -172,7 +175,7 @@ svc.innerHTML=SVC.map((s,i)=>`<div class="svc-row ${i===0?'open':''}">
 function openProj(i){const p=P[i];
 sheet.innerHTML=`<button class="x" onclick="closeModal()">✕</button>
 <span class="mono" style="color:var(--muted)">Project ${String(i+1).padStart(2,'0')} / ${P.length}</span>
-<h3>${p[0]}</h3><p>${p[1]}</p><div class="hl"><span class="mono">Highlights</span><p style="margin-top:.4rem">${p[5]}</p></div>
+<h3>${p[0]}</h3><p>${p[1]}</p><div class="hl"><span class="mono">Case study</span><p style="margin-top:.4rem"><b>Challenge:</b> ${p[6]||p[1]}</p><p style="margin-top:.4rem"><b>Approach:</b> ${p[5]}</p></div>
 <span class="tag light">${p[2]}</span>
 <p style="margin-top:1.6rem"><a class="cta" href="https://github.com/sohaib3294/${p[3]}">View on GitHub</a></p>`;
 modal.classList.add('open');}
